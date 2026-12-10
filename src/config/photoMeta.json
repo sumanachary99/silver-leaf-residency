@@ -1,0 +1,46 @@
+{
+  "places/sakrebailu": {
+    "w": 1600,
+    "h": 1066
+  },
+  "places/tyavarekoppa": {
+    "w": 1600,
+    "h": 942
+  },
+  "places/gajanur": {
+    "w": 1600,
+    "h": 1066
+  },
+  "places/kudli": {
+    "w": 1600,
+    "h": 1066
+  },
+  "places/shivamogga": {
+    "w": 1600,
+    "h": 1066
+  },
+  "places/mandagadde": {
+    "w": 1600,
+    "h": 1060
+  },
+  "places/jog": {
+    "w": 1600,
+    "h": 1066
+  },
+  "places/agumbe": {
+    "w": 1600,
+    "h": 1200
+  },
+  "places/ikkeri": {
+    "w": 1600,
+    "h": 1194
+  },
+  "places/kuppalli": {
+    "w": 1600,
+    "h": 900
+  },
+  "places/kodachadri": {
+    "w": 1600,
+    "h": 900
+  }
+}
