@@ -1,9 +1,9 @@
 // Everything the hotel may want to change lives in this file. Pages only
 // lay this content out.
 //
-// The hotel has not yet supplied its phone number, address, room types or
-// photographs. Those fields are empty on purpose: nothing about the hotel
-// has been guessed. Each section of the site appears once its data is here.
+// The hotel has not yet supplied its address, room types or check-in times.
+// Those fields are empty on purpose: nothing about the hotel has been
+// guessed. Each section of the site appears once its data is here.
 
 export const HOTEL = {
   name: 'Silver Leaf Residency',
@@ -13,12 +13,11 @@ export const HOTEL = {
   city: 'Shivamogga',
   tagline: 'Stay in Shivamogga, where the Malnad begins.',
   lede: 'Silver Leaf Residency is a hotel in Shivamogga. Jog Falls, Agumbe and the Sakrebailu elephant camp are each a day trip from town.',
-  // To fill in. Example: phoneDisplay '+91 98765 43210', phoneHref 'tel:+919876543210',
-  // whatsappNumber '919876543210' (digits only, with country code).
-  phoneDisplay: '',
-  phoneHref: '',
-  whatsappNumber: '',
-  email: '',
+  phoneDisplay: '+91 88676 83939',
+  phoneHref: 'tel:+918867683939',
+  // The hotel's booking number. Digits only, with country code.
+  whatsappNumber: '918867683939',
+  email: 'silverleafshimoga@gmail.com',
   addressLines: ['Shivamogga, Karnataka'],
   locationNote: '',
   checkIn: '',
@@ -43,12 +42,30 @@ export const NAV = [
   ...(HOTEL.phoneHref ? [{ to: '/contact', label: 'Contact' }] : []),
 ];
 
-// The photograph at the top of the home page, and what it shows.
+// The photographs at the top of the home page: a room on wide screens, the
+// lobby on phones. The alt text has to be true of both.
 export const HERO = {
-  photo: 'places/jog',
-  alt: 'Jog Falls in the monsoon, four white streams dropping down a dark rock face in green forest',
-  caption: 'Jog Falls, about 105 km from Shivamogga',
+  wide: 'photos/room',
+  tall: 'photos/lobby-stairs',
+  alt: 'Inside Silver Leaf Residency, with warm wood panelling and pale stone floors',
 };
+
+// The moving row of photos on the home page.
+export const HOME_STRIP = [
+  { photo: 'photos/room', alt: 'Room with a large bed, two wooden armchairs, a glass-topped table and full-length curtains' },
+  { photo: 'photos/lobby-stairs', alt: 'Lobby with a wood and glass staircase, brown leather sofas and a chandelier' },
+  { photo: 'photos/room-tv', alt: 'Wall-mounted TV on a wood-panelled wall above a long shelf' },
+  { photo: 'photos/lobby-lift', alt: 'Lift in a stone-clad wall beside the lobby seating' },
+  { photo: 'photos/tea-corner', alt: 'Electric kettle, cups, tea and coffee sachets and four bottles of water on a granite counter' },
+  { photo: 'photos/reception', alt: 'Wood-panelled reception desk with a garlanded picture of the deities on the wall behind' },
+  { photo: 'photos/toiletries', alt: 'Dental kits, soaps and two small bottles on the bathroom ledge' },
+];
+
+// The two photos beside the list of comforts.
+export const COMFORT_PHOTOS = [
+  { photo: 'photos/tea-tray', alt: 'Tea tray with a kettle, glasses, cups and sachets, and bottled water beside it' },
+  { photo: 'photos/towels', alt: 'Rolled white towels on a chrome rack in a grey stone-finish bathroom' },
+];
 
 // { label, value } pairs shown under the hero, e.g. check-in time.
 export const STAY_FACTS = [];
@@ -56,9 +73,17 @@ export const STAY_FACTS = [];
 // { id, name, summary } for each kind of room.
 export const ROOMS = [];
 
-export const IN_ROOM = [];
+// Both lists hold only what can be seen in the hotel's own photographs.
+export const IN_ROOM = [
+  'Wall-mounted TV',
+  'Electric kettle with tea and coffee',
+  'Bottled water',
+  'Table and two chairs',
+  'Fresh towels',
+  'Soap, toiletries and a dental kit',
+];
 
-export const HOTEL_SERVICES = [];
+export const HOTEL_SERVICES = ['Lift', 'Reception desk', 'Lobby with sofa seating', 'CCTV at reception'];
 
 // Road distances and drive times from Shivamogga town, approximate.
 export const PLACES = [

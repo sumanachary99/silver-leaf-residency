@@ -14,12 +14,12 @@ Every push to `main` builds and deploys to GitHub Pages (`.github/workflows`).
 
 ## What is still missing
 
-This is a preview. The hotel has not yet given its address, phone and WhatsApp number, room types or photographs, so the site shows only the hotel's name and the places around Shivamogga. Nothing about the hotel itself has been guessed.
+This is a preview. The hotel has given its photographs, booking number and email, but not yet its address, room types or check-in times. Nothing about the hotel itself has been guessed: the lists of comforts hold only what its photographs show.
 
 To finish it, fill in `src/config/site.js`:
 
-- `HOTEL`: phone, WhatsApp number, address, check-in and check-out times, Google Maps link. The call and WhatsApp buttons, the contact page and the map appear once the phone number and map link are set.
-- `ROOMS`, `IN_ROOM`, `HOTEL_SERVICES`, `STAY_FACTS`: each section appears once its list has entries.
+- `HOTEL`: address, check-in and check-out times, Google Maps link. The map and the times appear once they are set.
+- `ROOMS`, `STAY_FACTS`: each section appears once its list has entries.
 - `src/config/googleReviews.js`: the Google rating and quoted reviews.
 
 Then remove the `noindex` line in `index.html` so search engines can list the site.
@@ -28,7 +28,12 @@ Then remove the `noindex` line in `index.html` so search engines can list the si
 
 1. Save two WebP files in `src/assets/photos/` or `src/assets/places/`: `name.webp` (long edge 1600px) and `name-sm.webp` (800px).
 2. Add its width and height to `src/config/photoMeta.json`.
+3. To show a hotel photo in the moving row on the home page, list it in `HOME_STRIP` in `src/config/site.js`.
+
+## Originals
+
+`originals/` holds the full-size photographs the hotel supplied, untouched. The site serves the WebP copies in `src/assets/photos/`, which are made from these.
 
 ## Photo credits
 
-Photographs of nearby places are from Wikimedia Commons under the licences listed in `PHOTO_CREDITS` in `src/config/site.js`.
+Hotel photographs belong to Silver Leaf Residency. Photographs of nearby places are from Wikimedia Commons under the licences listed in `PHOTO_CREDITS` in `src/config/site.js`.

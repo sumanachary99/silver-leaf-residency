@@ -1,6 +1,19 @@
 import { Link } from 'react-router-dom';
-import { HERO, HOTEL, HOTEL_SERVICES, IN_ROOM, PLACES, ROOMS, STAY_FACTS, whatsappLink } from '../config/site';
+import {
+  COMFORT_PHOTOS,
+  HERO,
+  HOME_STRIP,
+  HOTEL,
+  HOTEL_SERVICES,
+  IN_ROOM,
+  PLACES,
+  ROOMS,
+  STAY_FACTS,
+  whatsappLink,
+} from '../config/site';
 import { GOOGLE_RATING } from '../config/googleReviews';
+import photoMeta from '../config/photoMeta.json';
+import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
 import Reviews from '../components/Reviews';
 import { photoUrl } from '../config/photoUrl';
@@ -29,8 +42,14 @@ export default function HomePage() {
     <>
       <section className="hero">
         <picture className="hero-photo">
-          <source media="(max-width: 720px)" srcSet={photoUrl(HERO.photo, true)} />
-          <img src={photoUrl(HERO.photo)} alt={HERO.alt} width="1600" height="1067" fetchPriority="high" />
+          <source media="(max-width: 720px)" srcSet={photoUrl(HERO.tall)} />
+          <img
+            src={photoUrl(HERO.wide)}
+            alt={HERO.alt}
+            width={photoMeta[HERO.wide].w}
+            height={photoMeta[HERO.wide].h}
+            fetchPriority="high"
+          />
         </picture>
         <div className="wrap hero-copy">
           <p className="kannada" lang="kn">
@@ -65,7 +84,6 @@ export default function HomePage() {
             </a>
           ) : null}
         </div>
-        <p className="hero-caption">{HERO.caption}</p>
       </section>
 
       {STAY_FACTS.length ? (
@@ -104,6 +122,19 @@ export default function HomePage() {
           </div>
         </section>
       ) : null}
+
+      <section className="strip" aria-labelledby="strip-title">
+        <div className="wrap strip-head">
+          <h2 id="strip-title">A look inside</h2>
+        </div>
+        <Marquee
+          className="photo-marquee"
+          label="Photos of the hotel"
+          items={HOME_STRIP}
+          itemKey={(item) => item.photo}
+          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="420px" />}
+        />
+      </section>
 
       <section className="section" aria-labelledby="near-title">
         <div className="wrap">
@@ -150,29 +181,36 @@ export default function HomePage() {
 
       {IN_ROOM.length || HOTEL_SERVICES.length ? (
         <section className="section comforts" aria-labelledby="comforts-title">
-          <div className="wrap">
-            <h2 id="comforts-title">What you get when you stay</h2>
-            <div className="list-pair">
-              {IN_ROOM.length ? (
-                <div>
-                  <h3>In the room</h3>
-                  <ul className="tick-list">
-                    {IN_ROOM.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {HOTEL_SERVICES.length ? (
-                <div>
-                  <h3>Around the hotel</h3>
-                  <ul className="tick-list">
-                    {HOTEL_SERVICES.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
+          <div className="wrap comforts-grid">
+            <div className="comforts-photos">
+              {COMFORT_PHOTOS.map((item) => (
+                <Photo key={item.photo} name={item.photo} alt={item.alt} sizes="(max-width: 900px) 50vw, 300px" />
+              ))}
+            </div>
+            <div>
+              <h2 id="comforts-title">What you get when you stay</h2>
+              <div className="list-pair">
+                {IN_ROOM.length ? (
+                  <div>
+                    <h3>In the room</h3>
+                    <ul className="tick-list">
+                      {IN_ROOM.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {HOTEL_SERVICES.length ? (
+                  <div>
+                    <h3>Around the hotel</h3>
+                    <ul className="tick-list">
+                      {HOTEL_SERVICES.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
             </div>
           </div>
         </section>

@@ -39,22 +39,26 @@ export default function ContactPage() {
                   {HOTEL.addressLines.map((line) => (
                     <span key={line}>{line}</span>
                   ))}
-                  <a href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
-                    Get directions
-                  </a>
+                  {HOTEL.mapsUrl ? (
+                    <a href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
+                      Get directions
+                    </a>
+                  ) : null}
                 </address>
               </li>
             </ul>
-            <dl className="contact-times">
-              <div>
-                <dt>Check-in</dt>
-                <dd>from {HOTEL.checkIn}</dd>
-              </div>
-              <div>
-                <dt>Check-out</dt>
-                <dd>by {HOTEL.checkOut}</dd>
-              </div>
-            </dl>
+            {HOTEL.checkIn && HOTEL.checkOut ? (
+              <dl className="contact-times">
+                <div>
+                  <dt>Check-in</dt>
+                  <dd>from {HOTEL.checkIn}</dd>
+                </div>
+                <div>
+                  <dt>Check-out</dt>
+                  <dd>by {HOTEL.checkOut}</dd>
+                </div>
+              </dl>
+            ) : null}
             {HOTEL.email ? (
               <p>
                 <a href={`mailto:${HOTEL.email}`}>{HOTEL.email}</a>
@@ -64,13 +68,15 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <iframe
-        className="contact-map"
-        title={`Map showing ${HOTEL.name} in ${HOTEL.city}`}
-        src={HOTEL.mapsEmbed}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+      {HOTEL.mapsEmbed ? (
+        <iframe
+          className="contact-map"
+          title={`Map showing ${HOTEL.name} in ${HOTEL.city}`}
+          src={HOTEL.mapsEmbed}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      ) : null}
     </>
   );
 }

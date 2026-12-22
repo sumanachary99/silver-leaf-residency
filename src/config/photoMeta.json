@@ -1,4 +1,40 @@
 {
+  "photos/room": {
+    "w": 1600,
+    "h": 1212
+  },
+  "photos/room-tv": {
+    "w": 1340,
+    "h": 1600
+  },
+  "photos/lobby-stairs": {
+    "w": 1200,
+    "h": 1600
+  },
+  "photos/lobby-lift": {
+    "w": 1200,
+    "h": 1600
+  },
+  "photos/reception": {
+    "w": 992,
+    "h": 1600
+  },
+  "photos/tea-tray": {
+    "w": 1200,
+    "h": 1600
+  },
+  "photos/tea-corner": {
+    "w": 1600,
+    "h": 1200
+  },
+  "photos/toiletries": {
+    "w": 1600,
+    "h": 1200
+  },
+  "photos/towels": {
+    "w": 1200,
+    "h": 1600
+  },
   "places/sakrebailu": {
     "w": 1600,
     "h": 1066

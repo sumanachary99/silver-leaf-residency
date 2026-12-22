@@ -386,17 +386,6 @@ address span {
   max-width: 12em;
 }
 
-/* Says what the photograph is, since it is the region and not the hotel. */
-.hero-caption {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 1rem;
-  z-index: 1;
-  max-width: none;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.8);
-}
-
 .hero-lede {
   margin-top: 1.5rem;
   font-size: clamp(1.1rem, 1.6vw, 1.25rem);
@@ -1633,10 +1622,6 @@ address span {
 
   .brand-sub {
     font-size: 0.66rem;
-  }
-
-  .hero-caption {
-    display: none;
   }
 
   .header-row {

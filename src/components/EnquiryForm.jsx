@@ -74,15 +74,17 @@ export default function EnquiryForm() {
             ))}
           </select>
         </label>
-        <label>
-          Room
-          <select name="room" value={form.room} onChange={set('room')}>
-            <option value="">Any room</option>
-            {ROOMS.map((r) => (
-              <option key={r.id}>{r.name}</option>
-            ))}
-          </select>
-        </label>
+        {ROOMS.length ? (
+          <label>
+            Room
+            <select name="room" value={form.room} onChange={set('room')}>
+              <option value="">Any room</option>
+              {ROOMS.map((r) => (
+                <option key={r.id}>{r.name}</option>
+              ))}
+            </select>
+          </label>
+        ) : null}
       </div>
       {error ? (
         <p className="form-error" role="alert">
