@@ -11,7 +11,7 @@ export function LeafMark(props) {
     { x: 40, y: 66, r: 96, s: 0.72 },
   ];
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" {...props}>
+    <svg viewBox="13 -20 89 118" aria-hidden="true" {...props}>
       <path d="M22 96 64 30" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
       {leaves.map((l) => (
         <g key={`${l.x}-${l.r}`} transform={`translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.s})`}>

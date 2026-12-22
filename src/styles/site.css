@@ -248,8 +248,8 @@ address span {
 }
 
 .brand-leaf {
-  width: 3.6rem;
-  height: 3.6rem;
+  width: auto;
+  height: 4rem;
   flex: none;
   --leaf-vein: var(--paper);
 }
@@ -1551,8 +1551,7 @@ address span {
 
 @media (max-width: 560px) {
   .brand-leaf {
-    width: 2.7rem;
-    height: 2.7rem;
+    height: 3.1rem;
   }
 
   .brand-name {
