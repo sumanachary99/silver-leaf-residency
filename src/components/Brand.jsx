@@ -35,7 +35,7 @@ export default function Brand({ className = '' }) {
     <span className={`brand-mark ${className}`}>
       <LeafMark className="brand-leaf" />
       <span className="brand-words">
-        <span className="brand-name">{HOTEL.nameShort}</span>
+        <span className="brand-name">{HOTEL.nameShort}</span>{' '}
         <span className="brand-sub">{HOTEL.nameSub}</span>
       </span>
     </span>

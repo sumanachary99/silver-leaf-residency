@@ -17,7 +17,7 @@ import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
 import Reviews from '../components/Reviews';
 import { photoUrl } from '../config/photoUrl';
-import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
+import { Stars } from '../components/Icons';
 
 function TripList({ kind, children }) {
   return (
@@ -25,10 +25,10 @@ function TripList({ kind, children }) {
       {PLACES.filter((place) => place.kind === kind).map((place) => (
         <li key={place.id}>
           <Link to={`/explore#${place.id}`}>
-            <Photo name={place.photo} alt={place.alt} sizes="(max-width: 720px) 60vw, 280px" />
-            <span className="trip-km">{place.distance}</span>
+            <Photo name={place.photo} alt={place.alt} sizes="(max-width: 1100px) 260px, 380px" />
             <strong>{place.name}</strong>
             <span>{place.what}</span>
+            <span className="trip-km">{place.distance}</span>
           </Link>
         </li>
       ))}
@@ -60,17 +60,15 @@ export default function HomePage() {
           <div className="hero-actions">
             {HOTEL.phoneHref ? (
               <>
-                <a className="btn btn-gold" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon />
-                  Check availability
+                <a className="btn btn-light" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                  Book a room
                 </a>
-                <a className="btn btn-ghost" href={HOTEL.phoneHref}>
-                  <PhoneIcon />
+                <a className="text-link" href={HOTEL.phoneHref}>
                   Call {HOTEL.phoneDisplay}
                 </a>
               </>
             ) : (
-              <Link className="btn btn-gold" to="/explore">
+              <Link className="btn btn-light" to="/explore">
                 See what is nearby
               </Link>
             )}
@@ -125,25 +123,22 @@ export default function HomePage() {
 
       <section className="strip" aria-labelledby="strip-title">
         <div className="wrap strip-head">
-          <h2 id="strip-title">A look inside</h2>
+          <h2 id="strip-title">Inside the hotel</h2>
         </div>
         <Marquee
           className="photo-marquee"
           label="Photos of the hotel"
           items={HOME_STRIP}
           itemKey={(item) => item.photo}
-          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="420px" />}
+          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 280px, 450px" />}
         />
       </section>
 
       <section className="section" aria-labelledby="near-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="near-title">Elephants, lions and two rivers, all before lunch</h2>
-            <p>
-              Shivamogga is the gateway to the Malnad. These are close enough to see in a morning and be back in your
-              room by the afternoon.
-            </p>
+            <h2 id="near-title">Within the hour</h2>
+            <p>Short drives from Shivamogga, easy to fit into a morning or an evening.</p>
           </div>
           <TripList kind="near" />
         </div>
@@ -152,10 +147,10 @@ export default function HomePage() {
       <section className="section hills" aria-labelledby="far-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="far-title">Keep a full day for the falls and the hills</h2>
+            <h2 id="far-title">Full-day outings</h2>
             <p>
-              Jog Falls, Agumbe and Kodachadri are longer drives on winding Ghat roads. Leave early, and go between July
-              and January if you want the water and the green at their best.
+              Longer drives, some of them on winding Ghat roads. Leave early, and go between July and January when the
+              falls are running and the hills are green.
             </p>
           </div>
           <TripList kind="far">
@@ -168,10 +163,7 @@ export default function HomePage() {
                 >
                   <strong>Planning a day out?</strong>
                   <span>Ask the front desk which roads are open and how long each drive is taking this week.</span>
-                  <span className="trip-ask-cta">
-                    <WhatsAppIcon />
-                    Ask on WhatsApp
-                  </span>
+                  <span className="trip-ask-cta">Ask on WhatsApp</span>
                 </a>
               </li>
             ) : null}
@@ -184,11 +176,11 @@ export default function HomePage() {
           <div className="wrap comforts-grid">
             <div className="comforts-photos">
               {COMFORT_PHOTOS.map((item) => (
-                <Photo key={item.photo} name={item.photo} alt={item.alt} sizes="(max-width: 900px) 50vw, 300px" />
+                <Photo key={item.photo} name={item.photo} alt={item.alt} sizes="(max-width: 900px) 45vw, 240px" />
               ))}
             </div>
             <div>
-              <h2 id="comforts-title">What you get when you stay</h2>
+              <h2 id="comforts-title">Amenities</h2>
               <div className="list-pair">
                 {IN_ROOM.length ? (
                   <div>
@@ -231,7 +223,6 @@ export default function HomePage() {
               </address>
               <div className="hero-actions">
                 <a className="btn btn-dark" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
-                  <PinIcon />
                   Get directions
                 </a>
                 <Link className="btn btn-outline" to="/contact">

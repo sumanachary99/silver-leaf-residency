@@ -1,6 +1,6 @@
 import { HOTEL, whatsappLink } from '../config/site';
 import EnquiryForm from '../components/EnquiryForm';
-import { PhoneIcon, PinIcon, WhatsAppIcon } from '../components/Icons';
+import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '../components/Icons';
 
 export default function ContactPage() {
   return (
@@ -33,6 +33,12 @@ export default function ContactPage() {
                   Message us on WhatsApp
                 </a>
               </li>
+              {HOTEL.email ? (
+                <li>
+                  <MailIcon />
+                  <a href={`mailto:${HOTEL.email}`}>{HOTEL.email}</a>
+                </li>
+              ) : null}
               <li>
                 <PinIcon />
                 <address>
@@ -58,11 +64,6 @@ export default function ContactPage() {
                   <dd>by {HOTEL.checkOut}</dd>
                 </div>
               </dl>
-            ) : null}
-            {HOTEL.email ? (
-              <p>
-                <a href={`mailto:${HOTEL.email}`}>{HOTEL.email}</a>
-              </p>
             ) : null}
           </div>
         </div>

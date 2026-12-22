@@ -36,6 +36,23 @@ export function PinIcon() {
   );
 }
 
+export function MailIcon() {
+  return (
+    <svg {...base}>
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+      <path d="M3 6.5l9 6.5 9-6.5" />
+    </svg>
+  );
+}
+
+export function ChevronIcon({ back = false }) {
+  return (
+    <svg {...base} width="18" height="18">
+      <path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+    </svg>
+  );
+}
+
 export function MenuIcon({ open }) {
   return (
     <svg {...base} width="24" height="24">

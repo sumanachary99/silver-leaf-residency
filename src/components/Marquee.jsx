@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ChevronIcon } from './Icons';
 
 // How long the row waits after the reader lets go before it moves again.
 const RESUME_MS = 2500;
@@ -132,10 +133,10 @@ export default function Marquee({ items, itemKey, renderItem, label, speed = 32,
       </div>
       <div className="marquee-nav">
         <button type="button" onClick={() => nudge(-1)} aria-label="Scroll back">
-          <span aria-hidden="true">←</span>
+          <ChevronIcon back />
         </button>
         <button type="button" onClick={() => nudge(1)} aria-label="Scroll forward">
-          <span aria-hidden="true">→</span>
+          <ChevronIcon />
         </button>
       </div>
     </div>

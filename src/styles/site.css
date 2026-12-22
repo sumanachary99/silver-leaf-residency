@@ -1,19 +1,42 @@
 /* Silver Leaf Residency
-   Taken from the hotel's signboard: gold lettering, a graphite-grey leaf,
-   a pale cream ground. */
+   Gold lettering and a graphite leaf from the hotel's signboard; the neutrals
+   are the warm stone and teak of its lobby. Gold is for the name only. */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/cormorant-garamond.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('../assets/fonts/figtree.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+/* Holds only the letters of the hotel's name in Kannada. */
+@font-face {
+  font-family: 'Noto Serif Kannada';
+  src: url('../assets/fonts/noto-serif-kannada-name.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
 
 :root {
-  --night: #26282a;
-  --night-soft: #34373a;
+  --night: #24211e;
+  --night-soft: #3d3833;
   --gold: #c5a24c;
   --gold-deep: #8a6c22;
-  --ivory: #fbfaf2;
-  --stone: #efeee3;
+  --ivory: #faf8f5;
+  --stone: #f2eee8;
   --paper: #ffffff;
-  --ink: #232527;
-  --ink-soft: #5d6063;
+  --ink: #24211e;
+  --ink-soft: #655f58;
   --leaf: #7f8285;
-  --line: rgba(35, 37, 39, 0.14);
+  --line: rgba(36, 33, 30, 0.14);
+  --radius: 8px;
 
   --display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
   --body: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
@@ -140,42 +163,22 @@ address span {
   top: 1rem;
 }
 
-.route-fallback {
-  min-height: 70vh;
-}
-
 /* ── Buttons ─────────────────────────────────────────────── */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
   min-height: 3rem;
-  padding: 0.7rem 1.35rem;
-  border: 1.5px solid transparent;
-  border-radius: 3px;
-  font: 600 1rem/1.2 var(--body);
+  padding: 0 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: 500 1rem/1.2 var(--body);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
-  transition:
-    background-color 0.18s,
-    color 0.18s,
-    border-color 0.18s;
-}
-
-.btn svg {
-  flex: none;
-}
-
-.btn-gold {
-  background: var(--gold);
-  color: var(--night);
-}
-
-.btn-gold:hover {
-  background: #d9bc7c;
+  transition: background-color 0.15s;
 }
 
 .btn-dark {
@@ -184,17 +187,17 @@ address span {
 }
 
 .btn-dark:hover {
-  background: #3b342c;
+  background: var(--night-soft);
 }
 
-.btn-ghost {
-  border-color: rgba(255, 253, 250, 0.45);
-  color: var(--paper);
+/* The main action over a photo. */
+.btn-light {
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.btn-ghost:hover {
-  border-color: var(--paper);
-  background: rgba(255, 253, 250, 0.08);
+.btn-light:hover {
+  background: var(--stone);
 }
 
 .btn-outline {
@@ -203,8 +206,16 @@ address span {
 }
 
 .btn-outline:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--stone);
+}
+
+/* A second choice beside a button. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  font-weight: 500;
+  text-underline-offset: 0.3em;
 }
 
 /* ── Header ──────────────────────────────────────────────── */
@@ -316,9 +327,6 @@ address span {
 }
 
 .header-phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
   color: var(--ink);
   text-decoration: none;
   font-weight: 500;
@@ -326,9 +334,8 @@ address span {
 }
 
 .header-actions .btn {
-  min-height: 2.6rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.95rem;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
 }
 
 .menu-toggle {
@@ -366,7 +373,7 @@ address span {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(14, 11, 8, 0.84) 0%, rgba(14, 11, 8, 0.55) 42%, rgba(14, 11, 8, 0) 72%),
+    linear-gradient(90deg, rgba(14, 11, 8, 0.82) 0%, rgba(14, 11, 8, 0.62) 45%, rgba(14, 11, 8, 0) 82%),
     linear-gradient(0deg, rgba(14, 11, 8, 0.5), rgba(14, 11, 8, 0) 40%);
 }
 
@@ -377,8 +384,7 @@ address span {
 }
 
 .hero-copy .kannada {
-  color: var(--gold);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   margin-bottom: 1rem;
 }
 
@@ -396,8 +402,14 @@ address span {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
   margin-top: 2rem;
+}
+
+.hero .text-link {
+  color: var(--paper);
+  text-decoration-color: rgba(255, 253, 250, 0.6);
 }
 
 .hero-rating {
@@ -475,36 +487,6 @@ address span {
   font-size: 1.35rem;
 }
 
-/* The one orchestrated moment: the hero settles in on load. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * {
-    animation: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .hero-copy > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-
-  .hero-copy > :nth-child(3) {
-    animation-delay: 0.18s;
-  }
-
-  .hero-copy > :nth-child(4) {
-    animation-delay: 0.28s;
-  }
-
-  .hero-copy > :nth-child(5) {
-    animation-delay: 0.36s;
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
 /* ── Rooms on the home page ──────────────────────────────── */
 
 .room-list {
@@ -522,7 +504,8 @@ address span {
   gap: 0.6rem;
   padding: 1.5rem;
   background: var(--paper);
-  border-top: 2px solid var(--gold);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .room-list p {
@@ -627,9 +610,8 @@ address span {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 3vw, 2.75rem) clamp(0.75rem, 1.6vw, 1.5rem);
 }
 
 .trip-list a {
@@ -645,18 +627,19 @@ address span {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   margin-bottom: 0.75rem;
+  border-radius: var(--radius);
 }
 
-.trip-km {
-  font: 600 1.7rem/1 var(--display);
-  color: var(--gold-deep);
+.trip-km::first-letter,
+.place-km::first-letter {
+  text-transform: uppercase;
 }
 
 .trip-list strong {
   font-weight: 600;
 }
 
-.trip-list a > span:last-child {
+.trip-list a > span {
   color: var(--ink-soft);
   font-size: 0.95rem;
 }
@@ -683,8 +666,6 @@ address span {
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
 }
 
 .marquee-scroller::-webkit-scrollbar {
@@ -724,28 +705,22 @@ address span {
   height: 2.75rem;
   display: grid;
   place-items: center;
-  background: transparent;
-  border: 1.5px solid currentColor;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid rgba(36, 33, 30, 0.3);
   border-radius: 50%;
-  color: inherit;
-  font: 400 1.15rem/1 var(--body);
+  color: var(--ink);
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
+  transition: border-color 0.15s;
 }
 
 .marquee-nav button:hover {
-  background: var(--ink);
   border-color: var(--ink);
-  color: var(--paper);
 }
 
 /* Photo rows: every photo the same height, its own width. */
 .photo-marquee {
   --photo-h: clamp(13rem, 30vw, 21rem);
-  max-width: 1600px;
-  margin-inline: auto;
 }
 
 .photo-marquee img {
@@ -753,15 +728,8 @@ address span {
   width: auto;
   max-width: none;
   background: var(--stone);
+  border-radius: var(--radius);
   -webkit-user-drag: none;
-}
-
-.photo-marquee button {
-  display: block;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
 }
 
 .review-marquee .marquee-nav {
@@ -789,36 +757,26 @@ address span {
   color: var(--gold-deep);
 }
 
-/* The last tile of the hills row: an offer in place of a photo. */
+/* The last tile of the full-day row: an offer in place of a photo. */
 .trip-ask a {
   height: 100%;
   align-content: center;
   gap: 0.6rem;
-  padding: 1.25rem;
-  background: var(--night);
-  color: var(--paper);
+  padding: 1.5rem;
+  background: var(--stone);
+  border-radius: var(--radius);
 }
 
 .trip-ask strong {
-  font: 400 1.5rem/1.2 var(--display);
-}
-
-.trip-list .trip-ask a > span {
-  color: rgba(255, 253, 250, 0.85);
+  font: 600 1.6rem/1.2 var(--display);
 }
 
 .trip-list .trip-ask .trip-ask-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
   margin-top: 0.4rem;
-  color: var(--gold);
-  font-weight: 600;
-}
-
-.trip-ask svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 /* ── Comforts ────────────────────────────────────────────── */
@@ -853,10 +811,7 @@ address span {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-}
-
-.comforts-photos img:last-child {
-  margin-top: 2.5rem;
+  border-radius: var(--radius);
 }
 
 .list-pair {
@@ -877,20 +832,8 @@ address span {
 }
 
 .tick-list li {
-  position: relative;
-  padding: 0.42rem 0 0.42rem 1.5rem;
+  padding-block: 0.6rem;
   border-bottom: 1px solid var(--line);
-}
-
-.tick-list li::before {
-  content: '';
-  position: absolute;
-  left: 0.1rem;
-  top: 0.95rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--gold);
-  transform: rotate(45deg);
 }
 
 /* ── Reviews ─────────────────────────────────────────────── */
@@ -1125,6 +1068,7 @@ address span {
   width: 100%;
   max-height: 32rem;
   object-fit: cover;
+  border-radius: var(--radius);
 }
 
 .place .place-nophoto {
@@ -1168,8 +1112,7 @@ address span {
 .place-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: var(--gold-deep);
+  min-height: 2rem;
   font-weight: 500;
 }
 
@@ -1192,19 +1135,14 @@ address span {
   background: var(--paper);
 }
 
-.place-links svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
 .place-km {
-  font: 400 1.35rem var(--display);
-  color: var(--gold-deep);
+  color: var(--ink-soft);
+  margin-bottom: 0.85rem;
 }
 
 .place h3 {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  margin-block: 0.35rem 0.85rem;
+  margin-bottom: 0.35rem;
 }
 
 .place div > p:nth-of-type(2) {
@@ -1306,7 +1244,7 @@ address span {
   padding: clamp(1.25rem, 3vw, 2rem);
   background: var(--paper);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--gold);
+  border-radius: calc(var(--radius) * 1.5);
 }
 
 .enquiry label {
@@ -1321,17 +1259,29 @@ address span {
   width: 100%;
   min-height: 3rem;
   padding: 0.6rem 0.75rem;
-  border: 1.5px solid rgba(36, 26, 20, 0.3);
-  border-radius: 3px;
+  border: 1px solid rgba(36, 33, 30, 0.45);
+  border-radius: var(--radius);
   background: #fff;
   font: 400 1rem var(--body);
   color: var(--ink);
+}
+
+.enquiry select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324211e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")
+    no-repeat right 0.85rem center / 1.1rem;
 }
 
 .field-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+}
+
+.field-pair label:only-child {
+  grid-column: 1 / -1;
 }
 
 .form-error {
@@ -1463,6 +1413,7 @@ address span {
 .footer-base summary {
   cursor: pointer;
   width: fit-content;
+  padding-block: 0.25rem;
 }
 
 /* ── Mobile call bar ─────────────────────────────────────── */
@@ -1474,10 +1425,6 @@ address span {
 /* ── Smaller screens ─────────────────────────────────────── */
 
 @media (max-width: 1100px) {
-  .header-phone span {
-    display: none;
-  }
-
   .trip-list {
     grid-auto-flow: column;
     grid-template-columns: none;
@@ -1501,8 +1448,16 @@ address span {
     display: inline-flex;
   }
 
-  .header-actions .btn {
+  /* The bar at the bottom of the screen has these. */
+  .header-phone,
+  .header-actions .btn,
+  .hero .hero-actions {
     display: none;
+  }
+
+  /* Header, photo and bar together fill one screen. */
+  .hero {
+    min-height: min(calc(100svh - 9.5rem), 46rem);
   }
 
   .header-actions {
@@ -1578,7 +1533,7 @@ address span {
 
   /* Leave room for the pinned call bar. */
   body {
-    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 
   .mobile-bar {
@@ -1586,27 +1541,11 @@ address span {
     inset: auto 0 0 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    background: var(--night);
-    border-top: 1px solid rgba(208, 170, 90, 0.4);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  .mobile-bar a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 3.75rem;
-    color: var(--paper);
-    font-weight: 600;
-    font-size: 0.98rem;
-    text-decoration: none;
-  }
-
-  .mobile-bar .is-primary {
-    background: var(--gold);
-    color: var(--night);
+    grid-template-columns: 1fr 2fr;
+    gap: 0.75rem;
+    padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
   }
 }
 

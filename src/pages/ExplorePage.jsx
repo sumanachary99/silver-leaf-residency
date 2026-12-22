@@ -1,8 +1,7 @@
 import { PLACES, mapsLink } from '../config/site';
 import Photo from '../components/Photo';
-import { PinIcon } from '../components/Icons';
 
-function PlaceSection({ kind, title, intro }) {
+function PlaceSection({ kind, title, intro, firstPhotoEager = false }) {
   return (
     <section className={`section places-${kind}`} aria-labelledby={`${kind}-title`}>
       <div className="wrap">
@@ -11,7 +10,7 @@ function PlaceSection({ kind, title, intro }) {
           <p>{intro}</p>
         </div>
         <div className="place-list">
-          {PLACES.filter((place) => place.kind === kind).map((place) => (
+          {PLACES.filter((place) => place.kind === kind).map((place, i) => (
             <article key={place.id} id={place.id} className="place">
               <a
                 href={mapsLink(place.map)}
@@ -19,19 +18,21 @@ function PlaceSection({ kind, title, intro }) {
                 rel="noopener noreferrer"
                 aria-label={`${place.name} on Google Maps`}
               >
-                <Photo name={place.photo} alt={place.alt} sizes="(max-width: 720px) 100vw, 420px" />
+                <Photo
+                  name={place.photo}
+                  alt={place.alt}
+                  sizes="(max-width: 900px) 92vw, 416px"
+                  eager={firstPhotoEager && i === 0}
+                />
               </a>
               <div>
+                <h3>{place.name}</h3>
                 <p className="place-km">
                   {place.distance}, {place.drive}
                 </p>
-                <h3>
-                  {place.name}: {place.what}
-                </h3>
                 <p>{place.body}</p>
                 <div className="place-links">
                   <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">
-                    <PinIcon />
                     Open in Google Maps
                   </a>
                 </div>
@@ -60,6 +61,7 @@ export default function ExplorePage() {
         kind="near"
         title="Within the hour"
         intro="Short drives you can fit into a morning or an afternoon."
+        firstPhotoEager
       />
       <PlaceSection
         kind="far"

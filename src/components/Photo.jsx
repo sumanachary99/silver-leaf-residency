@@ -18,14 +18,14 @@ export default function Photo({
   cropFrom,
 }) {
   const { w, h } = meta[name];
-  const smallWidth = Math.round((800 * w) / Math.max(w, h));
+  const widthAt = (edge) => Math.round((edge * w) / Math.max(w, h));
 
   return (
     <img
       className={className}
       style={cropFrom ? { objectPosition: cropFrom } : undefined}
       src={photoUrl(name)}
-      srcSet={`${photoUrl(name, true)} ${smallWidth}w, ${photoUrl(name)} ${w}w`}
+      srcSet={`${photoUrl(name, 'xs')} ${widthAt(480)}w, ${photoUrl(name, 'sm')} ${widthAt(800)}w, ${photoUrl(name)} ${w}w`}
       sizes={sizes}
       width={w}
       height={h}

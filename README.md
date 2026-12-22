@@ -26,13 +26,17 @@ Then remove the `noindex` line in `index.html` so search engines can list the si
 
 ## Add a photo
 
-1. Save two WebP files in `src/assets/photos/` or `src/assets/places/`: `name.webp` (long edge 1600px) and `name-sm.webp` (800px).
+1. Save three WebP files in `src/assets/photos/` or `src/assets/places/`: `name.webp` (long edge 1600px), `name-sm.webp` (800px) and `name-xs.webp` (480px).
 2. Add its width and height to `src/config/photoMeta.json`.
 3. To show a hotel photo in the moving row on the home page, list it in `HOME_STRIP` in `src/config/site.js`.
 
 ## Originals
 
 `originals/` holds the full-size photographs the hotel supplied, untouched. The site serves the WebP copies in `src/assets/photos/`, which are made from these.
+
+## Fonts
+
+The fonts in `src/assets/fonts/` are Cormorant Garamond, Figtree and Noto Serif Kannada, all under the SIL Open Font License. The Kannada file holds only the letters of the hotel's name; any other Kannada text needs a new file.
 
 ## Photo credits
 

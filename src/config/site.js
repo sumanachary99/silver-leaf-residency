@@ -43,10 +43,11 @@ export const NAV = [
 ];
 
 // The photographs at the top of the home page: a room on wide screens, the
-// lobby on phones. The alt text has to be true of both.
+// lobby on phones. The alt text has to be true of both. index.html preloads
+// these two files, so change them there as well.
 export const HERO = {
-  wide: 'photos/room',
-  tall: 'photos/lobby-stairs',
+  wide: 'photos/hero-wide',
+  tall: 'photos/hero-tall',
   alt: 'Inside Silver Leaf Residency, with warm wood panelling and pale stone floors',
 };
 
