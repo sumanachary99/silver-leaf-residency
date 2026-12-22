@@ -810,7 +810,7 @@ address span {
 
 .comforts-photos img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: var(--radius);
 }

@@ -1,4 +1,12 @@
 {
+  "photos/snack-tray": {
+    "w": 1166,
+    "h": 1166
+  },
+  "photos/fruit-tray": {
+    "w": 1200,
+    "h": 1200
+  },
   "photos/hero-wide": {
     "w": 2000,
     "h": 1500
@@ -23,10 +31,6 @@
     "w": 992,
     "h": 1600
   },
-  "photos/tea-tray": {
-    "w": 1200,
-    "h": 1600
-  },
   "photos/tea-corner": {
     "w": 1600,
     "h": 1200
@@ -36,7 +40,7 @@
     "h": 1200
   },
   "photos/towels": {
-    "w": 1200,
+    "w": 1600,
     "h": 1600
   },
   "places/sakrebailu": {

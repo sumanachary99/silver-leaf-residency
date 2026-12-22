@@ -62,10 +62,14 @@ export const HOME_STRIP = [
   { photo: 'photos/toiletries', alt: 'Dental kits, soaps and two small bottles on the bathroom ledge' },
 ];
 
-// The two photos beside the list of comforts.
+// The four photos beside the list of amenities. The first two were taken at
+// Chamundi Comforts, which provides the same items; swap them when the hotel
+// sends its own.
 export const COMFORT_PHOTOS = [
-  { photo: 'photos/tea-tray', alt: 'Tea tray with a kettle, glasses, cups and sachets, and bottled water beside it' },
+  { photo: 'photos/snack-tray', alt: 'Tray of snacks with an electric kettle, cups, tea and coffee sachets and bottled water' },
+  { photo: 'photos/fruit-tray', alt: 'Fruit and biscuits with cups, tea and coffee sachets and bottled water' },
   { photo: 'photos/towels', alt: 'Rolled white towels on a chrome rack in a grey stone-finish bathroom' },
+  { photo: 'photos/toiletries', alt: 'Dental kits, soaps and two small bottles on the bathroom ledge' },
 ];
 
 // { label, value } pairs shown under the hero, e.g. check-in time.
