@@ -1,4 +1,12 @@
 {
+  "photos/snack-corner": {
+    "w": 1164,
+    "h": 1350
+  },
+  "photos/fruit-corner": {
+    "w": 1200,
+    "h": 1330
+  },
   "photos/snack-tray": {
     "w": 1166,
     "h": 1166
@@ -30,10 +38,6 @@
   "photos/reception": {
     "w": 992,
     "h": 1600
-  },
-  "photos/tea-corner": {
-    "w": 1600,
-    "h": 1200
   },
   "photos/toiletries": {
     "w": 1600,

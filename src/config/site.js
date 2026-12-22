@@ -51,15 +51,16 @@ export const HERO = {
   alt: 'Inside Silver Leaf Residency, with warm wood panelling and pale stone floors',
 };
 
-// The moving row of photos on the home page.
+// The moving row of photos on the home page. snack-corner and fruit-corner were
+// taken at Chamundi Comforts, like the two in COMFORT_PHOTOS below.
 export const HOME_STRIP = [
   { photo: 'photos/room', alt: 'Room with a large bed, two wooden armchairs, a glass-topped table and full-length curtains' },
   { photo: 'photos/lobby-stairs', alt: 'Lobby with a wood and glass staircase, brown leather sofas and a chandelier' },
   { photo: 'photos/room-tv', alt: 'Wall-mounted TV on a wood-panelled wall above a long shelf' },
   { photo: 'photos/lobby-lift', alt: 'Lift in a stone-clad wall beside the lobby seating' },
-  { photo: 'photos/tea-corner', alt: 'Electric kettle, cups, tea and coffee sachets and four bottles of water on a granite counter' },
+  { photo: 'photos/snack-corner', alt: 'Basket of snacks on a wooden counter with an electric kettle, cups, tea and coffee sachets and bottled water' },
   { photo: 'photos/reception', alt: 'Wood-panelled reception desk with a garlanded picture of the deities on the wall behind' },
-  { photo: 'photos/toiletries', alt: 'Dental kits, soaps and two small bottles on the bathroom ledge' },
+  { photo: 'photos/fruit-corner', alt: 'Bananas and biscuits on a white tray beside cups, tea and coffee sachets and bottled water' },
 ];
 
 // The four photos beside the list of amenities. The first two were taken at
