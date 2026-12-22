@@ -1,6 +1,6 @@
 /* Silver Leaf Residency
-   Gold lettering and a graphite leaf from the hotel's signboard; the neutrals
-   are the warm stone and teak of its lobby. Gold is for the name only. */
+   Gold lettering and a silver leaf from the hotel's signboard, on the deep
+   green of the Malnad forest. Gold is for the name only; green does the rest. */
 
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -25,17 +25,18 @@
 }
 
 :root {
-  --night: #24211e;
-  --night-soft: #3d3833;
+  --night: #1d3529;
+  --night-soft: #2c4a3b;
   --gold: #c5a24c;
   --gold-deep: #8a6c22;
-  --ivory: #faf8f5;
-  --stone: #f2eee8;
+  --ivory: #f7f8f5;
+  --stone: #e8ede5;
   --paper: #ffffff;
-  --ink: #24211e;
-  --ink-soft: #655f58;
+  --ink: #1e2621;
+  --ink-soft: #56615a;
   --leaf: #7f8285;
-  --line: rgba(36, 33, 30, 0.14);
+  --green: #2f5a45;
+  --line: rgba(30, 38, 33, 0.14);
   --radius: 8px;
 
   --display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
@@ -109,7 +110,7 @@ p {
 
 a {
   color: var(--ink);
-  text-decoration-color: var(--gold);
+  text-decoration-color: rgba(47, 90, 69, 0.45);
   text-underline-offset: 0.2em;
 }
 
@@ -122,7 +123,7 @@ address span {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--green);
   outline-offset: 3px;
 }
 
@@ -182,7 +183,7 @@ address span {
 }
 
 .btn-dark {
-  background: var(--ink);
+  background: var(--night);
   color: var(--paper);
 }
 
@@ -317,7 +318,7 @@ address span {
 
 .site-nav a:hover,
 .site-nav a.active {
-  border-bottom-color: var(--gold);
+  border-bottom-color: var(--green);
 }
 
 .header-actions {
@@ -373,8 +374,8 @@ address span {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(14, 11, 8, 0.82) 0%, rgba(14, 11, 8, 0.62) 45%, rgba(14, 11, 8, 0) 82%),
-    linear-gradient(0deg, rgba(14, 11, 8, 0.5), rgba(14, 11, 8, 0) 40%);
+    linear-gradient(90deg, rgba(10, 18, 14, 0.82) 0%, rgba(10, 18, 14, 0.62) 45%, rgba(10, 18, 14, 0) 82%),
+    linear-gradient(0deg, rgba(10, 18, 14, 0.5), rgba(10, 18, 14, 0) 40%);
 }
 
 .hero-copy {
@@ -707,7 +708,7 @@ address span {
   place-items: center;
   padding: 0;
   background: var(--paper);
-  border: 1px solid rgba(36, 33, 30, 0.3);
+  border: 1px solid rgba(30, 38, 33, 0.3);
   border-radius: 50%;
   color: var(--ink);
   cursor: pointer;
@@ -1259,7 +1260,7 @@ address span {
   width: 100%;
   min-height: 3rem;
   padding: 0.6rem 0.75rem;
-  border: 1px solid rgba(36, 33, 30, 0.45);
+  border: 1px solid rgba(30, 38, 33, 0.45);
   border-radius: var(--radius);
   background: #fff;
   font: 400 1rem var(--body);
@@ -1270,7 +1271,7 @@ address span {
   appearance: none;
   padding-right: 2.5rem;
   background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324211e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e2621' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")
     no-repeat right 0.85rem center / 1.1rem;
 }
 
@@ -1314,7 +1315,7 @@ address span {
 }
 
 .contact-list svg {
-  color: var(--gold-deep);
+  color: var(--green);
   margin-top: 0.2rem;
 }
 
@@ -1367,7 +1368,7 @@ address span {
 }
 
 .site-footer .kannada {
-  color: var(--gold);
+  color: var(--paper);
   margin-top: 1rem;
   font-size: 1.1rem;
 }
@@ -1381,7 +1382,7 @@ address span {
 
 .site-footer h2 {
   font: 600 0.95rem var(--body);
-  color: var(--gold);
+  color: rgba(255, 253, 250, 0.68);
   margin-bottom: 0.75rem;
 }
 
@@ -1398,7 +1399,7 @@ address span {
 
 .footer-base {
   padding-block: 1.25rem 2rem;
-  border-top: 1px solid rgba(208, 170, 90, 0.25);
+  border-top: 1px solid rgba(255, 253, 250, 0.18);
   font-size: 0.9rem;
 }
 
@@ -1496,7 +1497,7 @@ address span {
   }
 
   .hero::after {
-    background: linear-gradient(0deg, rgba(14, 11, 8, 0.92) 0%, rgba(14, 11, 8, 0.66) 55%, rgba(14, 11, 8, 0.38) 100%);
+    background: linear-gradient(0deg, rgba(10, 18, 14, 0.92) 0%, rgba(10, 18, 14, 0.66) 55%, rgba(10, 18, 14, 0.38) 100%);
   }
 
   .stay-facts {
