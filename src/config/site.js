@@ -51,24 +51,16 @@ export const HERO = {
   alt: 'Inside Silver Leaf Residency, with warm wood panelling and pale stone floors',
 };
 
-// The moving row of photos on the home page. snack-corner and fruit-corner were
-// taken at Chamundi Comforts, like the two in COMFORT_PHOTOS below.
+// The moving row of photos on the home page.
 export const HOME_STRIP = [
-  { photo: 'photos/room', alt: 'Room with a large bed, two wooden armchairs, a glass-topped table and full-length curtains' },
   { photo: 'photos/lobby-stairs', alt: 'Lobby with a wood and glass staircase, brown leather sofas and a chandelier' },
-  { photo: 'photos/room-tv', alt: 'Wall-mounted TV on a wood-panelled wall above a long shelf' },
-  { photo: 'photos/lobby-lift', alt: 'Lift in a stone-clad wall beside the lobby seating' },
-  { photo: 'photos/snack-corner', alt: 'Basket of snacks on a wooden counter with an electric kettle, cups, tea and coffee sachets and bottled water' },
   { photo: 'photos/reception', alt: 'Wood-panelled reception desk with a garlanded picture of the deities on the wall behind' },
-  { photo: 'photos/fruit-corner', alt: 'Bananas and biscuits on a white tray beside cups, tea and coffee sachets and bottled water' },
+  { photo: 'photos/room', alt: 'Room with a large bed, two wooden armchairs, a glass-topped table and full-length curtains' },
+  { photo: 'photos/lobby-lift', alt: 'Lift in a stone-clad wall beside the lobby seating' },
 ];
 
-// The four photos beside the list of amenities. The first two were taken at
-// Chamundi Comforts, which provides the same items; swap them when the hotel
-// sends its own.
+// The photos beside the list of amenities, both taken in the hotel.
 export const COMFORT_PHOTOS = [
-  { photo: 'photos/snack-tray', alt: 'Tray of snacks with an electric kettle, cups, tea and coffee sachets and bottled water' },
-  { photo: 'photos/fruit-tray', alt: 'Fruit and biscuits with cups, tea and coffee sachets and bottled water' },
   { photo: 'photos/towels', alt: 'Rolled white towels on a chrome rack in a grey stone-finish bathroom' },
   { photo: 'photos/toiletries', alt: 'Dental kits, soaps and two small bottles on the bathroom ledge' },
 ];
@@ -79,17 +71,44 @@ export const STAY_FACTS = [];
 // { id, name, summary } for each kind of room.
 export const ROOMS = [];
 
-// Both lists hold only what can be seen in the hotel's own photographs.
 export const IN_ROOM = [
   'Wall-mounted TV',
   'Electric kettle with tea and coffee',
-  'Bottled water',
-  'Table and two chairs',
+  'Complimentary bottled water, two bottles per room',
   'Fresh towels',
   'Soap, toiletries and a dental kit',
 ];
 
-export const HOTEL_SERVICES = ['Lift', 'Reception desk', 'Lobby with sofa seating', 'CCTV at reception'];
+export const HOTEL_NOTE = 'There is a lift in the hotel.';
+
+// Questions guests ask before they book. Only what the owner has confirmed
+// for this hotel; room types, check-in times and Wi-Fi are still to come.
+export const FAQ = [
+  {
+    q: 'Are unmarried couples allowed?',
+    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 25 or older and carries a valid photo ID.',
+  },
+  {
+    q: 'Can an extra person stay in the room?',
+    a: 'Yes. An extra person is allowed at an extra charge, along with an extra bed. Ask for it when you book.',
+  },
+  {
+    q: 'Is outside food allowed?',
+    a: 'Yes, you can bring in or order food from outside.',
+  },
+  {
+    q: 'Do you take bulk bookings for a marriage or an event?',
+    a: 'Yes. We take group bookings for marriages and other events, at a special price for the group. Send us your dates and the number of rooms.',
+  },
+  {
+    q: 'How can I pay?',
+    a: 'We accept cash, cards and all digital modes of payment. International cards are accepted too.',
+  },
+  {
+    q: 'How do I book?',
+    a: `Message us on WhatsApp or call ${HOTEL.phoneDisplay}. Tell us your dates and how many guests, and we will reply with availability and the rate.`,
+  },
+];
 
 // Road distances and drive times from Shivamogga town, approximate.
 export const PLACES = [

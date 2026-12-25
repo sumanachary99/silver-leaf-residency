@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import {
   COMFORT_PHOTOS,
+  FAQ,
   HERO,
   HOME_STRIP,
   HOTEL,
-  HOTEL_SERVICES,
+  HOTEL_NOTE,
   IN_ROOM,
   PLACES,
   ROOMS,
@@ -130,7 +131,7 @@ export default function HomePage() {
           label="Photos of the hotel"
           items={HOME_STRIP}
           itemKey={(item) => item.photo}
-          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 280px, 450px" />}
+          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 84vw, 720px" />}
         />
       </section>
 
@@ -171,44 +172,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {IN_ROOM.length || HOTEL_SERVICES.length ? (
-        <section className="section comforts" aria-labelledby="comforts-title">
-          <div className="wrap comforts-grid">
-            <div className="comforts-photos">
-              {COMFORT_PHOTOS.map((item) => (
-                <Photo key={item.photo} name={item.photo} alt={item.alt} sizes="(max-width: 900px) 45vw, 240px" />
-              ))}
-            </div>
-            <div>
-              <h2 id="comforts-title">Amenities</h2>
-              <div className="list-pair">
-                {IN_ROOM.length ? (
-                  <div>
-                    <h3>In the room</h3>
-                    <ul className="tick-list">
-                      {IN_ROOM.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-                {HOTEL_SERVICES.length ? (
-                  <div>
-                    <h3>Around the hotel</h3>
-                    <ul className="tick-list">
-                      {HOTEL_SERVICES.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            </div>
+      <section className="section comforts" aria-labelledby="comforts-title">
+        <div className="wrap comforts-grid">
+          <div className="comforts-photos">
+            {COMFORT_PHOTOS.map((item) => (
+              <Photo key={item.photo} name={item.photo} alt={item.alt} sizes="(max-width: 900px) 45vw, 240px" />
+            ))}
           </div>
-        </section>
-      ) : null}
+          <div>
+            <h2 id="comforts-title">In the room</h2>
+            <ul className="tick-list">
+              {IN_ROOM.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="comforts-note">{HOTEL_NOTE}</p>
+          </div>
+        </div>
+      </section>
 
       <Reviews />
+
+      <section className="section faq" aria-labelledby="faq-title">
+        <div className="wrap faq-grid">
+          <div>
+            <h2 id="faq-title">Before you book</h2>
+            <p>The questions guests ask most. For anything else, message the front desk on WhatsApp.</p>
+          </div>
+          <div className="faq-list">
+            {FAQ.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {HOTEL.mapsEmbed ? (
         <section className="section location" aria-labelledby="location-title">

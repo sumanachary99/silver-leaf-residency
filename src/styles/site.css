@@ -685,8 +685,10 @@ address span {
   margin: 0;
   padding: 0 var(--gap) 0 0;
   display: flex;
+  justify-content: space-around;
   gap: var(--gap);
   flex: none;
+  min-width: 100%; /* a short row must still fill the screen, or the loop shows its end */
 }
 
 .marquee-set li {
@@ -721,13 +723,14 @@ address span {
 
 /* Photo rows: every photo the same height, its own width. */
 .photo-marquee {
-  --photo-h: clamp(13rem, 30vw, 21rem);
+  --photo-h: clamp(18rem, 54svh, 36rem);
 }
 
 .photo-marquee img {
   height: var(--photo-h);
   width: auto;
-  max-width: none;
+  max-width: 84vw;
+  object-fit: cover;
   background: var(--stone);
   border-radius: var(--radius);
   -webkit-user-drag: none;
@@ -799,6 +802,72 @@ address span {
 
 .comforts-grid h2 + p {
   margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.comforts .tick-list {
+  margin-top: 1.25rem;
+}
+
+.comforts-note {
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+/* ── Questions ───────────────────────────────────────────── */
+
+.faq {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.faq-grid h2 + p {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: '+';
+  flex: none;
+  font: 400 1.5rem/1 var(--display);
+  color: var(--gold-deep);
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+}
+
+.faq-list p {
+  padding-bottom: 1.25rem;
   color: var(--ink-soft);
 }
 
@@ -1489,6 +1558,7 @@ address span {
 
   .hasanamba-grid,
   .comforts-grid,
+  .faq-grid,
   .location-grid,
   .room-detail-grid,
   .contact-grid,
