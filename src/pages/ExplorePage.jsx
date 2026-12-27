@@ -50,7 +50,7 @@ export default function ExplorePage() {
     <>
       <section className="page-head">
         <div className="wrap">
-          <h1>Around Shivamogga</h1>
+          <h1>Places nearby</h1>
           <p>
             Waterfalls, rainforest, elephants and old Keladi temples. Distances are by road from Shivamogga town and are
             approximate.

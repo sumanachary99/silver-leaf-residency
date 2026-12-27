@@ -39,7 +39,7 @@ export function mapsLink(placeName) {
 
 export const NAV = [
   { to: '/', label: 'Home' },
-  { to: '/explore', label: 'Around Shivamogga' },
+  { to: '/explore', label: 'Places nearby' },
   ...(HOTEL.phoneHref ? [{ to: '/contact', label: 'Contact' }] : []),
 ];
 
