@@ -14,6 +14,8 @@ import {
 } from '../config/site';
 import { GOOGLE_RATING } from '../config/googleReviews';
 import photoMeta from '../config/photoMeta.json';
+import ContactDetails from '../components/ContactDetails';
+import EnquiryForm from '../components/EnquiryForm';
 import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
 import Reviews from '../components/Reviews';
@@ -109,11 +111,12 @@ export default function HomePage() {
                   <h3>{room.name}</h3>
                   <p>{room.summary}</p>
                   <a
+                    className="btn btn-dark"
                     href={whatsappLink(`Hello ${HOTEL.name}, I would like to check availability for a ${room.name}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Ask for the rate
+                    Book this room
                   </a>
                 </li>
               ))}
@@ -133,6 +136,25 @@ export default function HomePage() {
           itemKey={(item) => item.photo}
           renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 84vw, 720px" />}
         />
+      </section>
+
+      <section className="section comforts" aria-labelledby="comforts-title">
+        <div className="wrap comforts-grid">
+          <div className="comforts-photos">
+            {COMFORT_PHOTOS.map((item) => (
+              <Photo key={item.photo} name={item.photo} alt={item.alt} sizes="(max-width: 900px) 45vw, 240px" />
+            ))}
+          </div>
+          <div>
+            <h2 id="comforts-title">In the room</h2>
+            <ul className="tick-list">
+              {IN_ROOM.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="comforts-note">{HOTEL_NOTE}</p>
+          </div>
+        </div>
       </section>
 
       <section className="section" aria-labelledby="near-title">
@@ -172,25 +194,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section comforts" aria-labelledby="comforts-title">
-        <div className="wrap comforts-grid">
-          <div className="comforts-photos">
-            {COMFORT_PHOTOS.map((item) => (
-              <Photo key={item.photo} name={item.photo} alt={item.alt} sizes="(max-width: 900px) 45vw, 240px" />
-            ))}
-          </div>
-          <div>
-            <h2 id="comforts-title">In the room</h2>
-            <ul className="tick-list">
-              {IN_ROOM.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="comforts-note">{HOTEL_NOTE}</p>
-          </div>
-        </div>
-      </section>
-
       <Reviews />
 
       <section className="section faq" aria-labelledby="faq-title">
@@ -225,8 +228,8 @@ export default function HomePage() {
                 <a className="btn btn-dark" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
                   Get directions
                 </a>
-                <Link className="btn btn-outline" to="/contact">
-                  Send an enquiry
+                <Link className="btn btn-outline" to="#book">
+                  Book a room
                 </Link>
               </div>
             </div>
@@ -237,6 +240,21 @@ export default function HomePage() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {HOTEL.phoneHref ? (
+        <section className="section" id="book" aria-labelledby="book-title">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="book-title">Book a room</h2>
+              <p>Tell us your dates and we will reply on WhatsApp with availability and the rate.</p>
+            </div>
+            <div className="contact-grid">
+              <EnquiryForm />
+              <ContactDetails />
             </div>
           </div>
         </section>

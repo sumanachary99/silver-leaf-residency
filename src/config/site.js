@@ -38,6 +38,7 @@ export function mapsLink(placeName) {
 }
 
 export const NAV = [
+  { to: '/', label: 'Home' },
   { to: '/explore', label: 'Around Shivamogga' },
   ...(HOTEL.phoneHref ? [{ to: '/contact', label: 'Contact' }] : []),
 ];
@@ -85,9 +86,12 @@ export const HOTEL_NOTE = 'There is a lift in the hotel.';
 // for this hotel; room types, check-in times and Wi-Fi are still to come.
 export const FAQ = [
   {
-    q: 'Are unmarried couples allowed?',
-    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 25 or older and carries a valid photo ID.',
+    q: 'Where is the hotel located?',
+    a: `In ${HOTEL.city}, Karnataka. Message us on WhatsApp or call ${HOTEL.phoneDisplay} and we will send you directions.`,
   },
+  ...(ROOMS.length
+    ? [{ q: 'What types of rooms are available?', a: ROOMS.map((room) => `${room.name}: ${room.summary}`).join(' ') }]
+    : []),
   {
     q: 'Can an extra person stay in the room?',
     a: 'Yes. An extra person is allowed at an extra charge, along with an extra bed. Ask for it when you book.',
@@ -95,6 +99,10 @@ export const FAQ = [
   {
     q: 'Is outside food allowed?',
     a: 'Yes, you can bring in or order food from outside.',
+  },
+  {
+    q: 'Are unmarried couples allowed?',
+    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 25 or older and carries a valid photo ID.',
   },
   {
     q: 'Do you take bulk bookings for a marriage or an event?',

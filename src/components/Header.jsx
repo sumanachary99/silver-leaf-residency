@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { HOTEL, NAV, whatsappLink } from '../config/site';
 import Brand from './Brand';
-import { MenuIcon } from './Icons';
+import { HomeIcon, MenuIcon } from './Icons';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -16,7 +16,8 @@ export default function Header() {
 
         <nav className={`site-nav${open ? ' is-open' : ''}`} id="site-nav" aria-label="Main">
           {NAV.map((item) => (
-            <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)}>
+            <NavLink key={item.to} to={item.to} end onClick={() => setOpen(false)}>
+              {item.to === '/' ? <HomeIcon /> : null}
               {item.label}
             </NavLink>
           ))}

@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import MobileBar from './components/MobileBar';
+import QuickContact from './components/QuickContact';
 import ScrollToTop from './components/ScrollToTop';
 import SeoHead from './components/SeoHead';
 import HomePage from './pages/HomePage';
@@ -28,7 +28,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <MobileBar />
+      <QuickContact />
     </BrowserRouter>
   );
 }

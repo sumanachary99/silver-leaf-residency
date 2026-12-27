@@ -316,6 +316,13 @@ address span {
   border-bottom: 2px solid transparent;
 }
 
+.site-nav svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.15em;
+}
+
 .site-nav a:hover,
 .site-nav a.active {
   border-bottom-color: var(--green);
@@ -507,6 +514,10 @@ address span {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+}
+
+.room-list .btn {
+  justify-self: start;
 }
 
 .room-list p {
@@ -1486,10 +1497,63 @@ address span {
   padding-block: 0.25rem;
 }
 
-/* ── Mobile call bar ─────────────────────────────────────── */
+/* ── Call and WhatsApp, always on screen ─────────────────── */
 
-.mobile-bar {
-  display: none;
+.quick-contact {
+  --whatsapp: #15803d;
+}
+
+@media (min-width: 901px) {
+  .quick-contact {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 60;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .quick-contact a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--green);
+    box-shadow: 0 6px 18px rgba(30, 38, 33, 0.28);
+  }
+
+  .quick-contact .is-whatsapp {
+    background: var(--whatsapp);
+    color: var(--paper);
+  }
+
+  .quick-contact svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  /* The name appears beside the button on hover or keyboard focus. */
+  .quick-contact span {
+    position: absolute;
+    right: calc(100% + 0.6rem);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius);
+    background: var(--night);
+    color: var(--paper);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .quick-contact a:hover span,
+  .quick-contact a:focus-visible span {
+    opacity: 1;
+  }
 }
 
 /* ── Smaller screens ─────────────────────────────────────── */
@@ -1607,16 +1671,35 @@ address span {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 
-  .mobile-bar {
+  .quick-contact {
     position: fixed;
     inset: auto 0 0 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
-    padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
     background: var(--paper);
     border-top: 1px solid var(--line);
+  }
+
+  .quick-contact a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    border: 1px solid var(--green);
+    border-radius: var(--radius);
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .quick-contact .is-whatsapp {
+    background: var(--whatsapp);
+    border-color: var(--whatsapp);
+    color: var(--paper);
   }
 }
 
