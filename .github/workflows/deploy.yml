@@ -29,6 +29,9 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          # The site is at the root of silverleafresidency.in.
+          VITE_BASE: /
 
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3

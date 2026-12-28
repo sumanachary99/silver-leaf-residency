@@ -12,6 +12,8 @@ npm run build    # production build into dist/
 
 Every push to `main` builds and deploys to GitHub Pages (`.github/workflows`).
 
+The site is served at https://silverleafresidency.in. The domain is registered at GoDaddy, where four A records point to GitHub Pages; the domain itself is set in the repository's Pages settings.
+
 ## What is still missing
 
 This is a preview. The hotel has given its photographs, booking number and email, but not yet its address, room types or check-in times. Nothing about the hotel itself has been guessed: the lists of comforts hold only what its photographs show.

@@ -34,9 +34,8 @@ function contentSecurityPolicy() {
   };
 }
 
-// The site is served from https://<user>.github.io/silver-leaf-residency/ until
-// the hotel's own domain points here. On a custom domain, build with
-// VITE_BASE=/ (and add public/CNAME).
+// The deploy sets VITE_BASE=/ for silverleafresidency.in. The fallback is the
+// path the site would have on github.io without the domain.
 export default defineConfig({
   plugins: [react(), contentSecurityPolicy()],
   base: process.env.VITE_BASE || '/silver-leaf-residency/',
