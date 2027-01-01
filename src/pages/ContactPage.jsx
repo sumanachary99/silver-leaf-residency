@@ -9,7 +9,7 @@ export default function ContactPage() {
         <div className="wrap">
           <h1>Book a room</h1>
           <p>
-            Tell us your dates and we will reply on WhatsApp with availability and the rate. Or call the front desk.
+            Tell us your dates and we will reply on WhatsApp with availability and the rate. You can also call the front desk.
           </p>
         </div>
       </section>

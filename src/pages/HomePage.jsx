@@ -160,7 +160,7 @@ export default function HomePage() {
       <section className="section" aria-labelledby="near-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="near-title">Within the hour</h2>
+            <h2 id="near-title">Within an hour</h2>
             <p>Short drives from Shivamogga, easy to fit into a morning or an evening.</p>
           </div>
           <TripList kind="near" />
@@ -172,7 +172,7 @@ export default function HomePage() {
           <div className="section-head">
             <h2 id="far-title">Full-day outings</h2>
             <p>
-              Longer drives, some of them on winding Ghat roads. Leave early, and go between July and January when the
+              Longer drives, some of them on winding ghat roads. Leave early, and go between July and January, when the
               falls are running and the hills are green.
             </p>
           </div>
@@ -200,7 +200,7 @@ export default function HomePage() {
         <div className="wrap faq-grid">
           <div>
             <h2 id="faq-title">Before you book</h2>
-            <p>The questions guests ask most. For anything else, message the front desk on WhatsApp.</p>
+            <p>These are the questions guests ask most. For anything else, message the front desk on WhatsApp.</p>
           </div>
           <div className="faq-list">
             {FAQ.map((item) => (

@@ -59,7 +59,7 @@ export default function ExplorePage() {
       </section>
       <PlaceSection
         kind="near"
-        title="Within the hour"
+        title="Within an hour"
         intro="Short drives you can fit into a morning or an afternoon."
         firstPhotoEager
       />
